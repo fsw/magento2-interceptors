@@ -25,7 +25,7 @@ Supports Magento 2.4.7 and newer. Older versions may work but are not supported.
 Module can be installed via Packagist:
 
 ```bash
-composer require fsw/magento2-interceptors
+composer require fsw2/magento2-interceptors
 bin/magento setup:upgrade
 ```
 
@@ -33,7 +33,7 @@ If you are switching from `creatuity/magento2-interceptors`, you have to remove 
 
 ```bash
 composer remove creatuity/magento2-interceptors --no-update
-composer require fsw/magento2-interceptors
+composer require fsw2/magento2-interceptors
 bin/magento setup:upgrade
 ```
 
