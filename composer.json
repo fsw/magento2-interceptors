@@ -1,8 +1,12 @@
 {
-  "name": "creatuity/magento2-interceptors",
+  "name": "fsw/magento2-interceptors",
   "description": "Creatuity Compiled Interceptors Module",
   "version": "1.3.8",
   "authors": [
+    {
+      "name": "Franciszek Szczepan Wawrzak",
+      "homepage": "http://francio.pl/"
+    },
     {
       "name": "Creatuity Corp",
       "homepage": "http://creatuity.com/"
