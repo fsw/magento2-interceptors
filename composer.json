@@ -1,7 +1,7 @@
 {
   "name": "fsw2/magento2-interceptors",
   "description": "Compile Magento's Interceptors for faster request handling and easier debugging.",
-  "version": "1.3.8",
+  "version": "1.3.9",
   "authors": [
     {
       "name": "Franciszek Szczepan Wawrzak",
