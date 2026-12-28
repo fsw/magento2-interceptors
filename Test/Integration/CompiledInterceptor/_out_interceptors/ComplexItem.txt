@@ -6,7 +6,7 @@ use Magento\Framework\ObjectManagerInterface;
 /**
  * Interceptor class for @see \Creatuity\Interception\Test\Integration\CompiledInterceptor\Custom\Module\Model\ComplexItem
  */
-class Interceptor extends \Creatuity\Interception\Test\Integration\CompiledInterceptor\Custom\Module\Model\ComplexItem
+class Interceptor extends \Creatuity\Interception\Test\Integration\CompiledInterceptor\Custom\Module\Model\ComplexItem implements \Magento\Framework\Interception\InterceptorInterface
 {
     /**
      * @var ScopeInterface
@@ -38,33 +38,48 @@ class Interceptor extends \Creatuity\Interception\Test\Integration\CompiledInter
     }
 
     /**
+     * Calls parent class method
+     *
+     * @param string $method
+     * @param array $arguments
+     * @return mixed
+     */
+    public function ___callParent($method, array $arguments)
+    {
+        return parent::$method(...\array_values($arguments));
+    }
+
+    /**
      * {@inheritdoc}
      */
     public function getName()
     {
         switch ($this->____scope->getCurrentScope()) {
-        	case 'global':
-        	case 'frontend':
-        	case 'emptyscope':
-        		$this->____plugin_advanced_plugin()->beforeGetName($this);
+        	case 'backend':
+        		$arguments = \func_get_args();
+        		$this->____plugin_advanced_plugin()->beforeGetName($this, ...\array_values($arguments));
         		
-        		$result = $this->____plugin_advanced_plugin()->aroundGetName($this, function(){
-        			return parent::getName();
-        		});
-        		
-        		return (($tmp = $this->____plugin_advanced_plugin()->afterGetName($this, $result)) !== null) ? $tmp : $result;
-        	default:
-        		$this->____plugin_advanced_plugin()->beforeGetName($this);
-        		
-        		$result = $this->____plugin_advanced_plugin()->aroundGetName($this, function(){
-        			$result = $this->____plugin_complex_plugin()->aroundGetName($this, function(){
-        				return parent::getName();
-        			});
+        		$result = $this->____plugin_advanced_plugin()->aroundGetName($this, function(...$arguments){
+        			$arguments = \func_get_args();
+        			$result = $this->____plugin_complex_plugin()->aroundGetName($this, function(...$arguments){
+        				$arguments = \func_get_args();
+        				return parent::getName(...\array_values($arguments));
+        			}, ...\array_values($arguments));
         			
-        			return (($tmp = $this->____plugin_complex_plugin()->afterGetName($this, $result)) !== null) ? $tmp : $result;
-        		});
+        			return $this->____plugin_complex_plugin()->afterGetName($this, $result, ...\array_values($arguments));
+        		}, ...\array_values($arguments));
         		
-        		return (($tmp = $this->____plugin_advanced_plugin()->afterGetName($this, $result)) !== null) ? $tmp : $result;
+        		return $this->____plugin_advanced_plugin()->afterGetName($this, $result, ...\array_values($arguments));
+        	default:
+        		$arguments = \func_get_args();
+        		$this->____plugin_advanced_plugin()->beforeGetName($this, ...\array_values($arguments));
+        		
+        		$result = $this->____plugin_advanced_plugin()->aroundGetName($this, function(...$arguments){
+        			$arguments = \func_get_args();
+        			return parent::getName(...\array_values($arguments));
+        		}, ...\array_values($arguments));
+        		
+        		return $this->____plugin_advanced_plugin()->afterGetName($this, $result, ...\array_values($arguments));
         }
     }
 
@@ -75,14 +90,17 @@ class Interceptor extends \Creatuity\Interception\Test\Integration\CompiledInter
     {
         switch ($this->____scope->getCurrentScope()) {
         	case 'backend':
-        		$beforeResult = $this->____plugin_complex_plugin()->beforeSetValue($this, $value);
-        		if ($beforeResult !== null) list($value) = (array)$beforeResult;
+        		$arguments = \func_get_args();
+        		$beforeResult = $this->____plugin_complex_plugin()->beforeSetValue($this, ...\array_values($arguments));
+        		if ($beforeResult !== null) $arguments = (array)$beforeResult;
         		
-        		return $this->____plugin_complex_plugin()->aroundSetValue($this, function($value){
-        			return parent::setValue($value);
-        		}, $value);
+        		return $this->____plugin_complex_plugin()->aroundSetValue($this, function(...$arguments){
+        			$arguments = \func_get_args();
+        			return parent::setValue(...\array_values($arguments));
+        		}, ...\array_values($arguments));
         	default:
-        		return parent::setValue($value);
+        		$arguments = \func_get_args();
+        		return parent::setValue(...\array_values($arguments));
         }
     }
 
@@ -93,11 +111,14 @@ class Interceptor extends \Creatuity\Interception\Test\Integration\CompiledInter
     {
         switch ($this->____scope->getCurrentScope()) {
         	case 'backend':
-        		return $this->____plugin_complex_plugin()->aroundGetReference($this, function(){
-        			return parent::getReference();
-        		});
+        		$arguments = \func_get_args();
+        		return $this->____plugin_complex_plugin()->aroundGetReference($this, function(...$arguments){
+        			$arguments = \func_get_args();
+        			return parent::getReference(...\array_values($arguments));
+        		}, ...\array_values($arguments));
         	default:
-        		return parent::getReference();
+        		$arguments = \func_get_args();
+        		return parent::getReference(...\array_values($arguments));
         }
     }
 
@@ -108,11 +129,14 @@ class Interceptor extends \Creatuity\Interception\Test\Integration\CompiledInter
     {
         switch ($this->____scope->getCurrentScope()) {
         	case 'backend':
-        		return $this->____plugin_complex_plugin()->aroundFirstVariadicParameter($this, function($variadicValue){
-        			return parent::firstVariadicParameter($variadicValue);
-        		}, $variadicValue);
+        		$arguments = \func_get_args();
+        		return $this->____plugin_complex_plugin()->aroundFirstVariadicParameter($this, function(...$arguments){
+        			$arguments = \func_get_args();
+        			return parent::firstVariadicParameter(...\array_values($arguments));
+        		}, ...\array_values($arguments));
         	default:
-        		return parent::firstVariadicParameter($variadicValue);
+        		$arguments = \func_get_args();
+        		return parent::firstVariadicParameter(...\array_values($arguments));
         }
     }
 
@@ -123,11 +147,14 @@ class Interceptor extends \Creatuity\Interception\Test\Integration\CompiledInter
     {
         switch ($this->____scope->getCurrentScope()) {
         	case 'backend':
-        		return $this->____plugin_complex_plugin()->aroundSecondVariadicParameter($this, function($value, $variadicValue){
-        			return parent::secondVariadicParameter($value, $variadicValue);
-        		}, $value, $variadicValue);
+        		$arguments = \func_get_args();
+        		return $this->____plugin_complex_plugin()->aroundSecondVariadicParameter($this, function(...$arguments){
+        			$arguments = \func_get_args();
+        			return parent::secondVariadicParameter(...\array_values($arguments));
+        		}, ...\array_values($arguments));
         	default:
-        		return parent::secondVariadicParameter($value, $variadicValue);
+        		$arguments = \func_get_args();
+        		return parent::secondVariadicParameter(...\array_values($arguments));
         }
     }
 
@@ -138,11 +165,14 @@ class Interceptor extends \Creatuity\Interception\Test\Integration\CompiledInter
     {
         switch ($this->____scope->getCurrentScope()) {
         	case 'backend':
-        		return $this->____plugin_complex_plugin()->aroundByRefVariadic($this, function(&$variadicValue){
-        			return parent::byRefVariadic($variadicValue);
-        		}, $variadicValue);
+        		$arguments = \func_get_args();
+        		return $this->____plugin_complex_plugin()->aroundByRefVariadic($this, function(...$arguments){
+        			$arguments = \func_get_args();
+        			return parent::byRefVariadic(...\array_values($arguments));
+        		}, ...\array_values($arguments));
         	default:
-        		return parent::byRefVariadic($variadicValue);
+        		$arguments = \func_get_args();
+        		return parent::byRefVariadic(...\array_values($arguments));
         }
     }
 
@@ -153,11 +183,13 @@ class Interceptor extends \Creatuity\Interception\Test\Integration\CompiledInter
     {
         switch ($this->____scope->getCurrentScope()) {
         	case 'backend':
-        		$this->____plugin_complex_plugin()->beforeReturnsSelf($this);
+        		$arguments = \func_get_args();
+        		$this->____plugin_complex_plugin()->beforeReturnsSelf($this, ...\array_values($arguments));
         		
-        		return parent::returnsSelf();
+        		return parent::returnsSelf(...\array_values($arguments));
         	default:
-        		return parent::returnsSelf();
+        		$arguments = \func_get_args();
+        		return parent::returnsSelf(...\array_values($arguments));
         }
     }
 
@@ -165,7 +197,7 @@ class Interceptor extends \Creatuity\Interception\Test\Integration\CompiledInter
      * plugin "advanced_plugin"
      * @return \Creatuity\Interception\Test\Integration\CompiledInterceptor\Custom\Module\Model\ItemPlugin\Advanced
      */
-    private function ____plugin_advanced_plugin() : \Creatuity\Interception\Test\Integration\CompiledInterceptor\Custom\Module\Model\ItemPlugin\Advanced
+    private function ____plugin_advanced_plugin()
     {
         if ($this->____plugin_advanced_plugin === null) {
         	$this->____plugin_advanced_plugin = $this->____om->get(\Creatuity\Interception\Test\Integration\CompiledInterceptor\Custom\Module\Model\ItemPlugin\Advanced::class);
@@ -177,7 +209,7 @@ class Interceptor extends \Creatuity\Interception\Test\Integration\CompiledInter
      * plugin "complex_plugin"
      * @return \Creatuity\Interception\Test\Integration\CompiledInterceptor\Custom\Module\Model\ItemPlugin\Complex
      */
-    private function ____plugin_complex_plugin() : \Creatuity\Interception\Test\Integration\CompiledInterceptor\Custom\Module\Model\ItemPlugin\Complex
+    private function ____plugin_complex_plugin()
     {
         if ($this->____plugin_complex_plugin === null) {
         	$this->____plugin_complex_plugin = $this->____om->get(\Creatuity\Interception\Test\Integration\CompiledInterceptor\Custom\Module\Model\ItemPlugin\Complex::class);

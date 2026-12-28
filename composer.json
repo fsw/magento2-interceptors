@@ -13,6 +13,9 @@
     }
   ],
   "license": "MIT",
+  "replace": {
+    "creatuity/magento2-interceptors": "*"
+  },
   "autoload": {
     "files": ["registration.php"],
     "psr-4": {
